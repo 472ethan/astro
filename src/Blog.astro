@@ -2,6 +2,17 @@
 import { getCollection } from 'astro:content';
 const posts = await getCollection('blog');
 const sortedPosts = posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+/*
+ * GitHub doesn't seem to pass a path with a trailing
+ * slash to properly describe a web directory.
+ *
+ * Not really a shock to me coming from GitHub, but we play
+ * a bit defensively here, in case someone with some common
+ * sense gives us a more sensible path.
+ *
+ * XXX: This is better done in a URL path routing module.
+ */
+const BASE_URL = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <section id="blog" class="blog">
@@ -16,7 +27,7 @@ const sortedPosts = posts.sort((a, b) => b.data.date.getTime() - a.data.date.get
           <div class="blog-date">{post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
           <h3>{post.data.title}</h3>
           <p>{post.data.excerpt}</p>
-          <a href={`${import.meta.env.BASE_URL}blog/${post.slug}`} class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          <a href={`${BASE_URL}blog/${post.slug}`} class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       ))}
     </div>
