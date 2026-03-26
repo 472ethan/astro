@@ -16,7 +16,7 @@ const sortedPosts = posts.sort((a, b) => b.data.date.getTime() - a.data.date.get
           <div class="blog-date">{post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
           <h3>{post.data.title}</h3>
           <p>{post.data.excerpt}</p>
-          <a href={`/blog/${post.slug}`} class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          <a href={`${import.meta.env.BASE_URL}blog/${post.slug}`} class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       ))}
     </div>
